@@ -1,9 +1,16 @@
+"use client"
 import Button from "@/app/components/ui/Button";
 import Field from "@/app/components/ui/Field";
+import { redirect } from "next/navigation";
+
 
 export default function Page() {
+    async function handleLogin() {
+      redirect("/income")
+    }
+
   return (
-    <main className="flex h-screen w-screen items-center justify-center bg-[url('/images/auth/login-background.jpg')] bg-cover bg-center bg-no-repeat">
+    <main className="flex h-screen w-screen items-center justify-center bg-[url('/images/auth/login-background.webp')] bg-cover bg-center bg-no-repeat">
       <section className="flex h-180 w-280 flex-col items-center justify-center gap-2 rounded-[15px] border border-white/15 bg-(--color-surface)/60 p-2 shadow-xl backdrop-blur-xl">
        
         <div className="flex flex-col items-center">
@@ -32,7 +39,7 @@ export default function Page() {
             required
           />
 
-          <Button type="submit" className="w-full">
+          <Button type="submit" className="w-full" onClick={handleLogin}>
             Login
           </Button>
         </form>

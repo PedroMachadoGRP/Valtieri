@@ -3,7 +3,7 @@ import Field from "@/app/components/ui/Field";
 
 export default function Page() {
   return (
-    <main className="flex h-screen w-screen items-center justify-center bg-[url('/images/auth/background.jpg')] bg-cover bg-center bg-no-repeat">
+    <main className="flex h-screen w-screen items-center justify-center bg-[url('/images/auth/background.webp')] bg-cover bg-center bg-no-repeat">
       <section className="flex h-180 w-280 flex-col items-center justify-center gap-2 rounded-[15px] border border-white/15 bg-(--color-surface)/60 p-2 shadow-xl backdrop-blur-xl">
         <h2 className="text-(length:--text-title)">Bem vindo ao Valtieri</h2>
         
