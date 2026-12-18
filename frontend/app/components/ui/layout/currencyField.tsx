@@ -17,7 +17,7 @@ export default function CurrencyField() {
         className="bg-[#121e30] text-(length:--text-subtitle) border border-neutral-800 p-1"
       />
 
-      <p className="text-(--color-primary-light) text-(length:--text-subtitle)">
+      <p className="text-(--color-text-secondary) text-(length:--text-subtitle)">
         R${value}
       </p>
     </div>

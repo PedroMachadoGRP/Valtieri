@@ -1,15 +1,21 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
+  --background: #030a0d;
   --color-foreground: #171717;
-  --color-background: #0f172a;
-  --color-surface: #1e293b;
-  --color-border: #334155;
-  --color-primary: #2563eb;
-  --color-primary-light: #60a5fa;
-  --color-text: #f1f5f9;
-  --color-text-secondary: #94a3b8;
+  --color-background: #03090c;
+  --color-surface: #0c171b;
+  --color-border: #20343c;
+  --color-border-strong: #466b79;
+  --color-primary: #89cce6;
+  --color-primary-light: #b3deef;
+  --color-on-primary: #03090c;
+  --color-secondary: #261c7d;
+  --color-accent: #784fd8;
+  --color-accent-light: #9478e0;
+  --color-on-accent: #ffffff;
+  --color-text: #e6f4f9;
+  --color-text-secondary: #909b9f;
   --color-positive: #4ade80;
   --color-alert: #f87171;
 
@@ -47,6 +53,7 @@ body {
   background: var(--color-background);
   color: var(--color-text);
   font-size: var(--text-base);
+  font-family: var(--font-inter), system-ui, sans-serif;
 }
 
 .card {

@@ -6,7 +6,7 @@ import StepProgress from "@/app/components/ui/layout/stepProgress";
 import SecundaryButton from "@/app/components/ui/SecundaryButton";
 import { Cross, Plus, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import React, { useState } from "react";
+import React, { useRef, useState } from "react";
 
 type Expense = {
   id: number;
@@ -20,7 +20,7 @@ export default function Page() {
   const [name, setName] = useState("");
   const [amount, setAmout] = useState("");
   const [loading, setLoading] = useState(false);
-  let nextId = 1;
+  let nextId = useRef(1);
 
   const total = expenses.reduce((sum, e) => sum + e.amount, 0);
 
@@ -31,9 +31,11 @@ export default function Page() {
     const parsedAmout = parseFloat(amount);
     if (!name.trim() || !parsedAmout || parsedAmout <= 0) return;
 
+    const id = nextId.current++
+
     setExpenses((prev) => [
       ...prev,
-      { id: nextId++, name: name.trim(), amount: parsedAmout },
+      { id: id, name: name.trim(), amount: parsedAmout },
     ]);
     setName("");
     setAmout("");
@@ -87,7 +89,7 @@ export default function Page() {
           <div className="flex flex-col">
             <div className="flex flex-row justify-between border border-(--color-border) bg-(--color-background) p-2 w-full h-auto">
               <h2>Total dos gastos</h2>
-              <h2>R$ 00,00</h2>
+              <h2>R$ {total}</h2>
             </div>
           </div>
 
@@ -105,6 +107,9 @@ export default function Page() {
                   <span className="flex-1 text-(--text-small) font-medium">
                     {e.name}
                   </span>
+                  <span className="flex-1 text-(--text-small) font-medium">
+                    R${e.amount}
+                  </span>
                   <button
                     type="button"
                     onClick={() => removeExpenses(e.id)}
@@ -121,7 +126,18 @@ export default function Page() {
           <div className="grid grid-cols-[1fr_auto_auto] gap-2 items-end">
             <div className="flex flex-col gap-1.5">
               <label htmlFor="exp-name">Nome do gasto</label>
-              <input className="h-11 w-70 rounded-(--radius) border border-(--color-border) bg-(--color-surface) px-(--space-2) text-(--color-text) placeholder:text-(--color-text-secondary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary-light)" />
+              <input
+                id="exp-name"
+                type="text"
+                maxLength={60}
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter")
+                    document.getElementById("exp-amount")?.focus();
+                }}
+                className="h-11 w-70 rounded-(--radius) border border-(--color-border) bg-(--color-surface) px-(--space-2) text-(--color-text) placeholder:text-(--color-text-secondary) focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-(--color-primary-light)"
+              />
             </div>
 
             <div className="flex flex-col gap-1.5 w-35">
@@ -132,6 +148,10 @@ export default function Page() {
                 placeholder="0,00"
                 min="0"
                 step="0.01"
+                onChange={(e) => setAmout(e.target.value)}
+                onKeyDown={(e) => {
+                  if (e.key === "Enter") addExpenses();
+                }}
                 className="h-12 w-full rounded-(--radius) border border-(--color-border) bg-(--color-background) px-3"
               />
             </div>

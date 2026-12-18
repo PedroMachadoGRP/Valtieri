@@ -51,7 +51,7 @@ export default function Page() {
 
         <section className="bg-(--color-surface) w-150 max-w-full min-h-60 rounded-(--radius) p-5 flex flex-col items-center justify-center">
           <div className="flex flex-col">
-            <h3 className="text-(--color-text-secondary) text-(length:--text-subtitle)">
+            <h3 className="text-(--color-text) text-(length:--text-subtitle)">
               Renda atual
             </h3>
 
