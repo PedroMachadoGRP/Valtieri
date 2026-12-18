@@ -1,9 +1,11 @@
 import "dotenv/config"
 import { PrismaClient } from "../generated/prisma/client";
-import {PrismaPg} from "@prisma/adapter-pg"
+import { PrismaPg } from "@prisma/adapter-pg"
 
 
 const connectionString = process.env.DATABASE_URL
+
+const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient }
 
 if (!connectionString) {
     throw new Error("A variavel DATABASE_URL não foi definida.");
@@ -13,6 +15,8 @@ const adapter = new PrismaPg({
     connectionString,
 })
 
-export const prisma = new PrismaClient({
-    adapter,
-})
+export const prisma = globalForPrisma.prisma ?? new PrismaClient({ adapter })
+
+if (process.env.NODE_ENV !== "production") {
+    globalForPrisma.prisma = prisma
+}

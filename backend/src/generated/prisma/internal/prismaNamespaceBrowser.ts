@@ -51,9 +51,11 @@ export const AnyNull = runtime.AnyNull
 
 
 export const ModelName = {
+  PasswordRestToken: 'PasswordRestToken',
   User: 'User',
   Session: 'Session',
-  PasswordRestToken: 'PasswordRestToken'
+  MonthlyPlan: 'MonthlyPlan',
+  Expense: 'Expense'
 } as const
 
 export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -70,6 +72,18 @@ export const TransactionIsolationLevel = runtime.makeStrictEnum({
 } as const)
 
 export type TransactionIsolationLevel = (typeof TransactionIsolationLevel)[keyof typeof TransactionIsolationLevel]
+
+
+export const PasswordRestTokenScalarFieldEnum = {
+  id: 'id',
+  userId: 'userId',
+  tokenHash: 'tokenHash',
+  expiresAt: 'expiresAt',
+  usedAt: 'usedAt',
+  createdAt: 'createdAt'
+} as const
+
+export type PasswordRestTokenScalarFieldEnum = (typeof PasswordRestTokenScalarFieldEnum)[keyof typeof PasswordRestTokenScalarFieldEnum]
 
 
 export const UserScalarFieldEnum = {
@@ -95,16 +109,31 @@ export const SessionScalarFieldEnum = {
 export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
 
 
-export const PasswordRestTokenScalarFieldEnum = {
+export const MonthlyPlanScalarFieldEnum = {
   id: 'id',
   userId: 'userId',
-  tokenHash: 'tokenHash',
-  expiresAt: 'expiresAt',
-  usedAt: 'usedAt',
+  month: 'month',
+  income: 'income',
+  spenndingGoal: 'spenndingGoal',
+  createdAt: 'createdAt',
+  updatedAt: 'updatedAt'
+} as const
+
+export type MonthlyPlanScalarFieldEnum = (typeof MonthlyPlanScalarFieldEnum)[keyof typeof MonthlyPlanScalarFieldEnum]
+
+
+export const ExpenseScalarFieldEnum = {
+  id: 'id',
+  planId: 'planId',
+  userId: 'userId',
+  name: 'name',
+  amount: 'amount',
+  type: 'type',
+  spentAt: 'spentAt',
   createdAt: 'createdAt'
 } as const
 
-export type PasswordRestTokenScalarFieldEnum = (typeof PasswordRestTokenScalarFieldEnum)[keyof typeof PasswordRestTokenScalarFieldEnum]
+export type ExpenseScalarFieldEnum = (typeof ExpenseScalarFieldEnum)[keyof typeof ExpenseScalarFieldEnum]
 
 
 export const SortOrder = {

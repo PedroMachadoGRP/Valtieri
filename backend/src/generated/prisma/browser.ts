@@ -18,6 +18,11 @@ export { Prisma }
 export * as $Enums from './enums'
 export * from './enums';
 /**
+ * Model PasswordRestToken
+ * 
+ */
+export type PasswordRestToken = Prisma.PasswordRestTokenModel
+/**
  * Model User
  * 
  */
@@ -28,7 +33,12 @@ export type User = Prisma.UserModel
  */
 export type Session = Prisma.SessionModel
 /**
- * Model PasswordRestToken
+ * Model MonthlyPlan
  * 
  */
-export type PasswordRestToken = Prisma.PasswordRestTokenModel
+export type MonthlyPlan = Prisma.MonthlyPlanModel
+/**
+ * Model Expense
+ * 
+ */
+export type Expense = Prisma.ExpenseModel
