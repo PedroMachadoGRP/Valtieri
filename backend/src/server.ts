@@ -1,8 +1,7 @@
-import { app } from "./app";
-import { env } from "./config/env";
+import { createApp } from "./app"
+import { env } from "./lib/env"
 
+createApp().listen(env.PORT, () => {
+    console.log(`API listening on port ${env.PORT}`);
 
-app.listen(env.PORT, () => {
-    console.log(`Servidor rodando na porta ${env.PORT}`);
-    
 })
