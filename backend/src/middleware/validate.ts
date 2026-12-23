@@ -1,41 +1,28 @@
-import { NextFunction, Request, Response } from "express";
-import { ZodType } from "zod";
-import { ValidationError } from "./errorHandler";
+import type { RequestHandler } from "express";
+import type { ZodType } from "zod";
 
-type Parsed = {
-    body?: unknown;
-    params?: Record<string, string>
-    query?: unknown
-}
+type Schemas = { body?: ZodType; params?: ZodType; query?: ZodType };
 
-export function validate(schema: ZodType) {
-    return async (req: Request, res: Response, next: NextFunction) => {
-        try {
-            const result = await schema.safeParseAsync({
-                body: req.body,
-                params: req.params,
-                query: req.query,
-            })
-
-            if (!result.success) {
-                return next(
-                    new ValidationError(
-                        result.error.issues.map((issues) => ({
-                            field: issues.path.slice(1).join("."),
-                            message: issues.message,
-                        }))
-                    )
-                )
-            }
-            const { body, params, query } = result.data as Parsed
-
-            if (body !== undefined) req.body = body;
-            if (params !== undefined) req.params = params;
-            if (query !== undefined) res.locals.query = query;
-
-            next()
-        } catch (error) {
-            next(error)
-        }
+export function validate(schemas: Schemas): RequestHandler {
+  return (req, _res, next) => {
+    try {
+      if (schemas.body) {
+        req.body = schemas.body.parse(req.body);
+      }
+      if (schemas.params) {
+        req.params = schemas.params.parse(req.params) as typeof req.params;
+      }
+      if (schemas.query) {
+        
+        Object.defineProperty(req, "query", {
+          value: schemas.query.parse(req.query),
+          writable: true,
+          configurable: true,
+        });
+      }
+      next();
+    } catch (error) {
+      next(error); 
     }
+  };
 }
