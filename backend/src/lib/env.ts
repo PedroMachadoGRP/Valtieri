@@ -5,7 +5,7 @@ const schema = z.object({
     NODE_ENV: z.enum(["development", "test", "production"]).default("development"),
     DATABASE_URL: z.string().min(1),
     DIRECT_URL: z.string().min(1),
-    ALLOWED_ORIGIN: z.string().min(1).transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)
+    ALLOWED_ORIGINS: z.string().min(1).transform((value) => value.split(",").map((origin) => origin.trim()).filter(Boolean)
     ),
     FRONTEND_URL: z.url(),
     JWT_PRIVATE_KEY: z.string().min(1),
