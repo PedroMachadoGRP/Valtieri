@@ -2,10 +2,10 @@ import express from "express"
 import cors from "cors"
 import helmet from "helmet"
 import { env } from "./config/env"
-import routes from "./routes"
 import cookieParser from "cookie-parser"
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler"
 import router from "./routes"
+import { apiLimiter } from "./middleware/rateLimiter"
 
 export function createApp() {
     const app = express();
@@ -22,6 +22,7 @@ export function createApp() {
     }))
     app.use(cookieParser())
     app.use(express.json({ limit: "10kb" }));
+    app.use(apiLimiter)
     app.use(router);
     app.use(notFoundHandler);
     app.use(errorHandler);
